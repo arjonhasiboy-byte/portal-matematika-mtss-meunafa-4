@@ -276,7 +276,7 @@
         </div>
       </div>
 
-      <!-- TAB 1: BERANDA -->
+      <!-- TAB 1: BERANDA (3 KOLOM: PENGUMUMAN, JADWAL, & UNGGAH FILE) -->
       <div id="tab-beranda" class="dash-tab space-y-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -297,14 +297,15 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- KOLOM 1: PAPAN PENGUMUMAN -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="megaphone" class="w-5 h-5 text-emas-600"></i> Papan Pengumuman</h3>
             <form id="formAddPengumuman" class="teacher-only hidden space-y-2.5 bg-slate-50 p-3.5 rounded-xl border">
-              <input type="text" id="infoJudul" placeholder="Judul Pengumuman..." required class="w-full text-sm px-3 py-2 rounded-lg border">
-              <textarea id="infoIsi" rows="2" placeholder="Isi pengumuman..." required class="w-full text-sm px-3 py-2 rounded-lg border"></textarea>
+              <input type="text" id="infoJudul" placeholder="Judul Pengumuman..." required class="w-full text-xs px-3 py-2 rounded-lg border bg-white">
+              <textarea id="infoIsi" rows="2" placeholder="Isi pengumuman..." required class="w-full text-xs px-3 py-2 rounded-lg border bg-white"></textarea>
               <div class="flex gap-2">
-                <select id="infoTarget" class="text-xs px-3 py-2 rounded-lg border bg-white">
+                <select id="infoTarget" class="text-xs px-2.5 py-2 rounded-lg border bg-white flex-1">
                   <option value="All">Semua Kelas (VII-IX)</option>
                   <option value="VII">Kelas VII</option>
                   <option value="VIII">Kelas VIII</option>
@@ -316,15 +317,16 @@
             <div id="dashPengumumanList" class="space-y-3 max-h-72 overflow-y-auto"></div>
           </div>
 
+          <!-- KOLOM 2: JADWAL MENGAJAR & KALENDER AKADEMIK -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="calendar" class="w-5 h-5 text-madrasah-700"></i> Jadwal Mengajar & Kalender Akademik</h3>
+            <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="calendar" class="w-5 h-5 text-madrasah-700"></i> Jadwal & Kalender</h3>
             <form id="formAddAgenda" class="teacher-only hidden space-y-2.5 bg-slate-50 p-3.5 rounded-xl border">
               <div class="grid grid-cols-2 gap-2">
-                <select id="agdKategori" class="text-xs px-3 py-2 rounded-lg border bg-white">
+                <select id="agdKategori" class="text-xs px-2.5 py-2 rounded-lg border bg-white">
                   <option value="Jadwal">Jadwal Pembelajaran</option>
                   <option value="Kalender">Kalender Akademik</option>
                 </select>
-                <select id="agdKelas" class="text-xs px-3 py-2 rounded-lg border bg-white">
+                <select id="agdKelas" class="text-xs px-2.5 py-2 rounded-lg border bg-white">
                   <option value="All">Semua Kelas</option>
                   <option value="VII">Kelas VII</option>
                   <option value="VIII">Kelas VIII</option>
@@ -332,15 +334,45 @@
                 </select>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <input type="text" id="agdHari" placeholder="Hari / Tanggal" required class="text-xs px-3 py-2 rounded-lg border">
-                <input type="text" id="agdWaktu" placeholder="Waktu (misal: 07.30 - 09.00 WIB)" required class="text-xs px-3 py-2 rounded-lg border">
+                <input type="text" id="agdHari" placeholder="Hari / Tanggal" required class="text-xs px-2.5 py-2 rounded-lg border bg-white">
+                <input type="text" id="agdWaktu" placeholder="Waktu (07.30-09.00)" required class="text-xs px-2.5 py-2 rounded-lg border bg-white">
               </div>
               <div class="flex gap-2">
-                <input type="text" id="agdKet" placeholder="Keterangan ruang / kegiatan..." required class="flex-1 text-xs px-3 py-2 rounded-lg border">
-                <button type="submit" class="bg-madrasah-700 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">Simpan</button>
+                <input type="text" id="agdKet" placeholder="Keterangan ruang / kegiatan..." required class="flex-1 min-w-0 text-xs px-2.5 py-2 rounded-lg border bg-white">
+                <button type="submit" class="bg-madrasah-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-madrasah-800 cursor-pointer shrink-0">Simpan</button>
               </div>
             </form>
             <div id="dashAgendaList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+          </div>
+
+          <!-- KOLOM 3: UNGGAH FILE & DOKUMEN -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="file-up" class="w-5 h-5 text-emas-600"></i> Unggah File & Dokumen</h3>
+            <form id="formDashUploadFile" class="teacher-only hidden space-y-2.5 bg-slate-50 p-3.5 rounded-xl border">
+              <input type="text" id="dashFileJudul" placeholder="Judul / Nama Dokumen..." required class="w-full text-xs px-3 py-2 rounded-lg border bg-white">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="dashFileKategori" class="text-xs px-2.5 py-2 rounded-lg border bg-white">
+                  <option value="Materi">Materi / Modul</option>
+                  <option value="LKPD">LKPD</option>
+                  <option value="Perangkat">Perangkat Ajar</option>
+                  <option value="Soal">Bank Soal / Kuis</option>
+                  <option value="Dokumen">Dokumen Umum</option>
+                </select>
+                <select id="dashFileKelas" class="text-xs px-2.5 py-2 rounded-lg border bg-white">
+                  <option value="All">Semua Kelas (VII-IX)</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div>
+                <input type="file" id="dashUploadFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.zip,.txt" required class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-madrasah-700 file:text-white hover:file:bg-madrasah-800 cursor-pointer bg-white p-1 rounded-lg border">
+              </div>
+              <button type="submit" class="w-full bg-emas-500 hover:bg-emas-600 text-slate-950 text-xs font-extrabold px-4 py-2 rounded-lg shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Unggah File
+              </button>
+            </form>
+            <div id="dashUploadedFilesList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
           </div>
         </div>
       </div>
@@ -853,6 +885,7 @@
     let activeQuizMeta = null;
     let activeQuizQuestions = [];
     let pendingLogoData = { madrasah: null, guru: null };
+    const sessionBlobFiles = {};
 
     // Sanitizer global untuk seluruh penetapan innerHTML dinamis.
     // Menghapus elemen aktif, atribut event, dan URL dengan skema berbahaya.
@@ -861,11 +894,14 @@
       if (!descriptor || !descriptor.get || !descriptor.set) return;
       const allowedTags = new Set(("a abbr article aside b blockquote br button caption circle code col colgroup dd div dl dt em fieldset figcaption figure g h1 h2 h3 h4 h5 h6 hr i img input label li line main ol option p path polyline polygon rect section select small source span strong sub sup svg table tbody td textarea tfoot th thead tr u ul iframe math semantics annotation mrow mi mn mo mfrac msup msub msqrt mroot mtext mspace mtable mtr mtd munderover munder mover menclose mpadded mphantom mstyle").split(" "));
       const blockedTags = new Set(["SCRIPT", "STYLE", "OBJECT", "EMBED", "LINK", "META", "BASE", "FORM"]);
-      const safeAttrs = new Set(("class id title role href src alt target rel loading type name value checked disabled readonly placeholder min max step rows cols colspan rowspan for tabindex width height viewbox xmlns d fill stroke stroke-width stroke-linecap stroke-linejoin cx cy r x y x1 x2 y1 y2 points allow allowfullscreen frameborder preserveaspectratio display mathvariant stretchy fence separator accent accentunder lspace rspace scriptlevel mathsize mathcolor mathbackground columnalign rowalign columnspacing rowspacing columnspan encoding style").split(" "));
-      function safeUrl(value, isImage) {
+      const safeAttrs = new Set(("class id title role href src alt target rel loading download type name value checked disabled readonly placeholder min max step rows cols colspan rowspan for tabindex width height viewbox xmlns d fill stroke stroke-width stroke-linecap stroke-linejoin cx cy r x y x1 x2 y1 y2 points allow allowfullscreen frameborder preserveaspectratio display mathvariant stretchy fence separator accent accentunder lspace rspace scriptlevel mathsize mathcolor mathbackground columnalign rowalign columnspacing rowspacing columnspan encoding style").split(" "));
+      function safeUrl(value, isImage, tag) {
         const v = String(value || "").trim();
         if (!v) return "";
         if (isImage && /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i.test(v)) return v;
+        if (tag === "A" && (/^blob:/i.test(v) || /^data:(?:application\/(?:pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.ms-excel|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.presentationml\.presentation|zip|octet-stream)|text\/plain|image\/(?:png|jpeg|jpg|gif|webp));base64,/i.test(v))) {
+          return v;
+        }
         try {
           const u = new URL(v, window.location.href);
           if (!["https:", "http:"].includes(u.protocol) && !(u.protocol === "mailto:" && !isImage)) return "";
@@ -892,7 +928,7 @@
               if (/url\s*\(|expression\s*\(|javascript:|behavior\s*:|-moz-binding|@import/i.test(css)) child.removeAttribute(attr.name);
             }
             if (name === "href" || name === "src") {
-              const cleaned = safeUrl(attr.value, name === "src" && tag !== "IFRAME");
+              const cleaned = safeUrl(attr.value, name === "src" && tag !== "IFRAME", tag);
               if (!cleaned) child.removeAttribute(attr.name);
               else child.setAttribute(attr.name, cleaned);
             }
@@ -942,10 +978,6 @@
         delete memoryFallbackStore[k];
       }
     };
-
-    // Akun demo hanya digunakan pada mode pratinjau lokal.
-    // Jangan gunakan data nyata atau password sungguhan pada mode ini.
-    const BUILTIN_ACCOUNTS = Object.freeze({});
 
     function getDefaultStandaloneStore() {
       const today = new Date().toISOString().split("T")[0];
@@ -1009,6 +1041,7 @@
         pengumuman: [
           { ID_Info: "INF-001", Tanggal: today, Judul: "Selamat Datang di Portal Guru Matematika MTsS Meunafa", Isi: "Assalamu'alaikum Warahmatullahi Wabarakatuh. Silakan masuk menggunakan Username dan Kata Sandi resmi untuk mengakses materi, LKPD, kuis, dan laporan belajar.", Target_Kelas: "All", Penulis: "Arjon Hasiboy, S.Pd" }
         ],
+        uploadedFiles: [],
         dokumentasi: [],
         diskusi: []
       };
@@ -1039,7 +1072,7 @@
     }
 
     function saveStandaloneStore(db) {
-      if (isGAS()) return; // Google Sheets adalah sumber data utama pada mode GAS.
+      if (isGAS()) return;
       safeStorage.set("mtss_standalone_db_v1", JSON.stringify(db));
     }
 
@@ -1049,7 +1082,8 @@
 
     function normalizeExternalUrl(rawUrl) {
       const value = String(rawUrl || "").trim();
-      if (!value) return "";
+      if (!value || value === "#") return "";
+      if (/^(?:blob:|data:)/i.test(value)) return value;
       try {
         const parsed = new URL(value, window.location.href);
         return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
@@ -1068,6 +1102,14 @@
         const parsed = new URL(url, window.location.href);
         return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
       } catch (e) { return ""; }
+    }
+
+    function formatBytes(bytes) {
+      const num = Number(bytes || 0);
+      if (num <= 0) return "";
+      if (num < 1024) return num + " B";
+      if (num < 1024 * 1024) return (num / 1024).toFixed(1) + " KB";
+      return (num / (1024 * 1024)).toFixed(2) + " MB";
     }
 
     document.addEventListener("click", function(e) {
@@ -1123,6 +1165,7 @@
       else if (form.id === "inlineLoginForm") executeLogin(document.getElementById("inlineUsername").value, document.getElementById("inlinePassword").value);
       else if (form.id === "formAddPengumuman") handleAddPengumuman(e);
       else if (form.id === "formAddAgenda") handleAddAgenda(e);
+      else if (form.id === "formDashUploadFile") handleDashUploadFile(e);
       else if (form.id === "formAddPerangkat") handleAddPerangkat(e);
       else if (form.id === "formAddMateri") handleAddMateri(e);
       else if (form.id === "formAddLKPD") handleAddLKPD(e);
@@ -1142,6 +1185,7 @@
       if (!el || !el.id) return;
       if (el.id === "fileLogoMadrasah") previewLocalLogo("madrasah");
       else if (el.id === "fileLogoGuru") previewLocalLogo("guru");
+      else if (el.id === "dashUploadFileInput") autoFillDashFileTitle();
       else if (el.id === "absKelasSelect") renderAttendanceFormRows();
       else if (el.id === "filterNilaiStatus") renderAllDashboardSections();
     });
@@ -1178,8 +1222,6 @@
 
     function initPortalApp() {
       if (typeof lucide !== "undefined") lucide.createIcons();
-      // Jangan mempercayai objek user dari localStorage sebagai sesi login.
-      // Frontend tidak dapat membuktikan identitas tanpa verifikasi backend.
       safeStorage.remove("mtss_meunafa_user");
       currentUser = null;
       const notice = document.getElementById("loginModeNotice");
@@ -1514,7 +1556,7 @@
         const db = getStandaloneStore();
         const role = currentUser.Role;
         const uKelas = currentUser.Kelas;
-        const filterKls = (arr, field = "Kelas") => role === "Siswa" ? arr.filter(item => item[field] === uKelas || item[field] === "All") : arr;
+        const filterKls = (arr, field = "Kelas") => role === "Siswa" ? (arr || []).filter(item => item[field] === uKelas || item[field] === "All") : (arr || []);
         appData = {
           profil: db.profil, perangkat: filterKls(db.perangkat), materi: filterKls(db.materi), lkpd: filterKls(db.lkpd),
           bankSoal: role === "Siswa" ? [] : db.bankSoal, kuis: filterKls(db.kuis), tugas: filterKls(db.tugas),
@@ -1522,6 +1564,7 @@
           nilai: role === "Siswa" ? db.nilai.filter(n => n.ID_User === currentUser.ID_User) : db.nilai,
           absensi: role === "Siswa" ? db.absensi.filter(a => a.ID_User === currentUser.ID_User) : db.absensi,
           agenda: filterKls(db.agenda), pengumuman: filterKls(db.pengumuman, "Target_Kelas"),
+          uploadedFiles: filterKls(db.uploadedFiles),
           dokumentasi: filterKls(db.dokumentasi), diskusi: filterKls(db.diskusi), users: db.users
         };
         applyHeaderLogos(appData.profil);
@@ -1535,6 +1578,9 @@
           setLoading(false);
           if (res && res.status === "success" && res.data) {
             appData = res.data;
+            if (!Array.isArray(appData.uploadedFiles)) {
+              appData.uploadedFiles = Array.isArray(appData.dokumenUnggahan) ? appData.dokumenUnggahan : [];
+            }
             if (Array.isArray(appData.users)) appData.users = appData.users.map(user => {
               const safeUser = Object.assign({}, user);
               delete safeUser.Password; delete safeUser.password; delete safeUser.Password_Hash; delete safeUser.Password_Salt; delete safeUser.pass;
@@ -1579,6 +1625,7 @@
     }
 
     function applyFilter(list, field = "Kelas") {
+      if (!Array.isArray(list)) return [];
       if (globalClassFilter === "All") return list;
       return list.filter(item => item[field] === globalClassFilter || item[field] === "All");
     }
@@ -1626,51 +1673,86 @@
         </div>
       `).join("") || `<p class="text-xs text-slate-400">Tidak ada jadwal.</p>`;
 
-      const prgList = applyFilter(appData.perangkat);
-      document.getElementById("perangkatList").innerHTML = prgList.map(p => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-madrasah-700 text-white">${p.Jenis}</span>
-              <span class="text-[11px] font-bold text-slate-500">Kelas ${p.Kelas}</span>
+      const uFilesList = applyFilter(appData.uploadedFiles || []);
+      document.getElementById("dashUploadedFilesList").innerHTML = uFilesList.map(f => {
+        const resolvedUrl = sessionBlobFiles[f.ID_File] || normalizeExternalUrl(f.Link_File);
+        const dlName = f.Nama_File || (f.Judul || "dokumen");
+        return `
+          <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 flex justify-between items-start gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-madrasah-700 text-white">${f.Kategori || "Dokumen"}</span>
+                <span class="text-[10px] font-bold text-slate-500">Kelas ${f.Kelas} • ${f.Tanggal || ""}</span>
+              </div>
+              <h4 class="font-bold text-xs text-slate-800 mt-1 truncate" title="${f.Judul}">${f.Judul}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${f.Nama_File || ""} ${f.Ukuran ? "(" + f.Ukuran + ")" : ""}</p>
+              ${resolvedUrl ? `
+                <a href="${resolvedUrl}" target="_blank" download="${dlName}" class="inline-flex items-center gap-1 text-[11px] font-bold text-madrasah-700 hover:underline mt-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Buka / Unduh File
+                </a>
+              ` : `<span class="text-[11px] italic text-slate-400 mt-1 block">File tersimpan di sesi sebelumnya</span>`}
             </div>
-            <h4 class="font-bold text-sm text-slate-800 mt-2">${p.Judul}</h4>
-            <p class="text-xs text-slate-600 mt-1">${p.Deskripsi}</p>
+            ${isManager ? `<button type="button" data-del-sheet="Dokumen_Unggahan" data-del-id="${f.ID_File}" class="text-red-500 cursor-pointer shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
           </div>
-          <div class="flex items-center justify-between pt-2 border-t">
-            <a href="${p.Link_File || '#'}" target="_blank" class="text-xs font-bold text-madrasah-700 hover:underline flex items-center gap-1">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Dokumen
-            </a>
-            ${isManager ? `<button type="button" data-del-sheet="Perangkat_Ajar" data-del-id="${p.ID_Perangkat}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
-          </div>
-        </div>
-      `).join("") || `<p class="text-xs text-slate-400">Belum ada perangkat ajar.</p>`;
+        `;
+      }).join("") || `<p class="text-xs text-slate-400">Belum ada file yang diunggah.</p>`;
 
-      document.getElementById("materiList").innerHTML = fMateri.map(m => `
-        <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-madrasah-700 bg-madrasah-50 px-2.5 py-1 rounded-lg">Kelas ${m.Kelas} • ${m.Bab}</span>
-            ${isManager ? `<button type="button" data-del-sheet="Materi_Video" data-del-id="${m.ID_Materi}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
+      const prgList = applyFilter(appData.perangkat);
+      document.getElementById("perangkatList").innerHTML = prgList.map(p => {
+        const validLink = normalizeExternalUrl(p.Link_File);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-madrasah-700 text-white">${p.Jenis}</span>
+                <span class="text-[11px] font-bold text-slate-500">Kelas ${p.Kelas}</span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-800 mt-2">${p.Judul}</h4>
+              <p class="text-xs text-slate-600 mt-1">${p.Deskripsi}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t">
+              ${validLink ? `
+                <a href="${validLink}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-madrasah-700 hover:underline flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Dokumen
+                </a>
+              ` : `<span class="text-xs text-slate-400 italic">Tidak ada tautan</span>`}
+              ${isManager ? `<button type="button" data-del-sheet="Perangkat_Ajar" data-del-id="${p.ID_Perangkat}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
+            </div>
           </div>
-          <h4 class="font-extrabold text-base text-slate-800">${m.Judul}</h4>
-          <div class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border">${m.Konten_Teks}</div>
-          ${m.Link_Video ? `<div class="aspect-video max-w-xl rounded-xl overflow-hidden border"><iframe src="${m.Link_Video}" class="w-full h-full" allowfullscreen></iframe></div>` : ""}
-          ${m.Link_File && m.Link_File !== "#" ? `<a href="${m.Link_File}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emas-600 hover:underline"><i data-lucide="download" class="w-4 h-4"></i> Unduh Modul / Slide Materi</a>` : ""}
-        </div>
-      `).join("") || `<p class="text-xs text-slate-400">Belum ada materi pembelajaran.</p>`;
+        `;
+      }).join("") || `<p class="text-xs text-slate-400">Belum ada perangkat ajar.</p>`;
+
+      document.getElementById("materiList").innerHTML = fMateri.map(m => {
+        const validFile = normalizeExternalUrl(m.Link_File);
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-madrasah-700 bg-madrasah-50 px-2.5 py-1 rounded-lg">Kelas ${m.Kelas} • ${m.Bab}</span>
+              ${isManager ? `<button type="button" data-del-sheet="Materi_Video" data-del-id="${m.ID_Materi}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
+            </div>
+            <h4 class="font-extrabold text-base text-slate-800">${m.Judul}</h4>
+            <div class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border">${m.Konten_Teks}</div>
+            ${m.Link_Video ? `<div class="aspect-video max-w-xl rounded-xl overflow-hidden border"><iframe src="${m.Link_Video}" class="w-full h-full" allowfullscreen></iframe></div>` : ""}
+            ${validFile ? `<a href="${validFile}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-emas-600 hover:underline"><i data-lucide="download" class="w-4 h-4"></i> Unduh Modul / Slide Materi</a>` : ""}
+          </div>
+        `;
+      }).join("") || `<p class="text-xs text-slate-400">Belum ada materi pembelajaran.</p>`;
 
       const fLkpd = applyFilter(appData.lkpd);
-      document.getElementById("lkpdList").innerHTML = fLkpd.map(l => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-amber-50/30 space-y-2">
-          <div class="flex justify-between">
-            <span class="text-[11px] font-bold text-emas-600">Kelas ${l.Kelas} • Batas: ${l.Deadline}</span>
-            ${isManager ? `<button type="button" data-del-sheet="LKPD" data-del-id="${l.ID_LKPD}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
+      document.getElementById("lkpdList").innerHTML = fLkpd.map(l => {
+        const validLkpd = normalizeExternalUrl(l.Link_Dokumen);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-amber-50/30 space-y-2">
+            <div class="flex justify-between">
+              <span class="text-[11px] font-bold text-emas-600">Kelas ${l.Kelas} • Batas: ${l.Deadline}</span>
+              ${isManager ? `<button type="button" data-del-sheet="LKPD" data-del-id="${l.ID_LKPD}" class="text-red-500 text-xs cursor-pointer">Hapus</button>` : ""}
+            </div>
+            <h4 class="font-bold text-sm text-slate-800">${l.Judul}</h4>
+            <p class="text-xs text-slate-600">${l.Instruksi}</p>
+            ${validLkpd ? `<a href="${validLkpd}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-madrasah-700 hover:underline pt-1">Buka Lembar Kerja &rarr;</a>` : `<span class="text-xs text-slate-400 italic block pt-1">Tidak ada tautan</span>`}
           </div>
-          <h4 class="font-bold text-sm text-slate-800">${l.Judul}</h4>
-          <p class="text-xs text-slate-600">${l.Instruksi}</p>
-          <a href="${l.Link_Dokumen || '#'}" target="_blank" class="inline-block text-xs font-bold text-madrasah-700 hover:underline pt-1">Buka Lembar Kerja &rarr;</a>
-        </div>
-      `).join("") || `<p class="text-xs text-slate-400">Belum ada LKPD.</p>`;
+        `;
+      }).join("") || `<p class="text-xs text-slate-400">Belum ada LKPD.</p>`;
 
       document.getElementById("kuisList").innerHTML = fKuis.map(k => `
         <div class="p-4 rounded-xl border border-slate-200 bg-madrasah-50/40 flex flex-col justify-between gap-3">
@@ -1724,7 +1806,7 @@
         <div class="p-3 rounded-xl border bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div>
             <p class="font-bold text-slate-800">${k.Nama_Siswa} (Kelas ${k.Kelas}) • <span class="text-madrasah-700">${k.ID_Tugas}</span></p>
-            <a href="${k.Link_Jawaban}" target="_blank" class="text-blue-600 underline">Lihat File Jawaban Siswa</a>
+            <a href="${k.Link_Jawaban}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Lihat File Jawaban Siswa</a>
             <p class="text-slate-500 mt-0.5">Nilai: <strong>${k.Nilai || "Belum dinilai"}</strong> | Catatan: ${k.Catatan_Guru || "-"}</p>
           </div>
           ${isManager ? `
@@ -1738,7 +1820,7 @@
       `).join("") || `<p class="text-xs text-slate-400">Belum ada pengumpulan tugas.</p>`;
 
       if (isManager) {
-        document.getElementById("absTanggal").valueAsDate = new Date();
+        document.getElementById("absTanggal").value = todayStr();
         renderAttendanceFormRows();
         populateStudentDropdown();
       }
@@ -1844,6 +1926,113 @@
 
       if (typeof lucide !== "undefined") lucide.createIcons();
       renderMathFormula();
+    }
+
+    function autoFillDashFileTitle() {
+      const fileInput = document.getElementById("dashUploadFileInput");
+      const titleInput = document.getElementById("dashFileJudul");
+      if (!fileInput || !fileInput.files || !fileInput.files[0] || !titleInput) return;
+      if (!titleInput.value.trim()) {
+        const rawName = fileInput.files[0].name.replace(/\.[^/.]+$/, "");
+        titleInput.value = rawName;
+      }
+    }
+
+    function handleDashUploadFile(e) {
+      if (e) e.preventDefault();
+      if (!currentUser || !["Guru", "Admin"].includes(currentUser.Role)) {
+        showToast("Hanya Guru/Admin yang dapat mengunggah file.", "error");
+        return;
+      }
+      const fileInput = document.getElementById("dashUploadFileInput");
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+        showToast("Pilih file dari perangkat terlebih dahulu.", "error");
+        return;
+      }
+      const file = fileInput.files[0];
+      const judul = document.getElementById("dashFileJudul").value.trim() || file.name;
+      const kategori = document.getElementById("dashFileKategori").value;
+      const kelas = document.getElementById("dashFileKelas").value;
+      const fileId = "FIL-" + Date.now();
+      const ukuran = formatBytes(file.size);
+      const blobUrl = URL.createObjectURL(file);
+      sessionBlobFiles[fileId] = blobUrl;
+
+      const saveLocalRecord = (storedLink) => {
+        const db = getStandaloneStore();
+        db.uploadedFiles.unshift({
+          ID_File: fileId,
+          Tanggal: todayStr(),
+          Kelas: kelas,
+          Kategori: kategori,
+          Judul: judul,
+          Nama_File: file.name,
+          Ukuran: ukuran,
+          Link_File: storedLink,
+          Pengunggah: currentUser.Nama_Lengkap
+        });
+        saveStandaloneStore(db);
+      };
+
+      if (!isGAS()) {
+        if (file.size <= 2 * 1024 * 1024) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            saveLocalRecord(ev.target.result);
+            showToast("File \"" + judul + "\" berhasil diunggah!");
+            e.target.reset();
+            refreshDashboardData();
+          };
+          reader.onerror = function() {
+            saveLocalRecord(blobUrl);
+            showToast("File \"" + judul + "\" berhasil diunggah!");
+            e.target.reset();
+            refreshDashboardData();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          saveLocalRecord(blobUrl);
+          showToast("File \"" + judul + "\" berhasil diunggah!");
+          e.target.reset();
+          refreshDashboardData();
+        }
+        return;
+      }
+
+      setLoading(true, "Mengunggah file ke server...");
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const dataUrl = ev.target.result;
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res && res.status === "success") {
+              showToast(res.message || "File berhasil diunggah!");
+              e.target.reset();
+              refreshDashboardData();
+            } else {
+              showToast((res && res.message) || "File gagal diunggah.", "error");
+            }
+          })
+          .withFailureHandler(() => {
+            const row = [fileId, todayStr(), kelas, kategori, judul, file.name, ukuran, "#", currentUser.Nama_Lengkap];
+            google.script.run
+              .withSuccessHandler(res2 => {
+                setLoading(false);
+                showToast((res2 && res2.message) || "Metadata file berhasil disimpan.");
+                e.target.reset();
+                refreshDashboardData();
+              })
+              .withFailureHandler(err2 => {
+                setLoading(false);
+                console.error(err2);
+                showToast("Gagal mengunggah file ke server.", "error");
+              })
+              .addRecord("Dokumen_Unggahan", row, currentUser.Nama_Lengkap, currentUser.sessionToken);
+          })
+          .uploadDashboardFile(fileId, kelas, kategori, judul, file.name, file.type, dataUrl, currentUser.Nama_Lengkap, currentUser.sessionToken);
+      };
+      reader.readAsDataURL(file);
     }
 
     function renderPreviewLogo(tipe, src) {
@@ -2302,6 +2491,7 @@
       const db = getStandaloneStore();
       if (sheetName === "Pengumuman") db.pengumuman = db.pengumuman.filter(x => x.ID_Info !== idVal);
       else if (sheetName === "Jadwal_Kalender") db.agenda = db.agenda.filter(x => x.ID_Agenda !== idVal);
+      else if (sheetName === "Dokumen_Unggahan") db.uploadedFiles = (db.uploadedFiles || []).filter(x => x.ID_File !== idVal);
       else if (sheetName === "Perangkat_Ajar") db.perangkat = db.perangkat.filter(x => x.ID_Perangkat !== idVal);
       else if (sheetName === "Materi_Video") db.materi = db.materi.filter(x => x.ID_Materi !== idVal);
       else if (sheetName === "LKPD") db.lkpd = db.lkpd.filter(x => x.ID_LKPD !== idVal);
